@@ -1,0 +1,92 @@
+{% extends 'staff/staff_index.html' %}
+
+{% block staff_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/staff.css') }}">
+{% endblock %}
+
+{% block staff_content %}
+<section class="panel view-panel">
+
+    <!-- Page Header -->
+    <div class="panel-header">
+        <h3>Manage Reviews</h3>
+        <p class="muted">Moderate and respond to hotel reviews</p>
+    </div>
+
+    <!-- Status Filters -->
+    <div class="table-actions">
+        <a href="{{ url_for('staff_pending_reviews') }}" class="btn outline">Pending</a>
+        <a href="{{ url_for('staff_reported_reviews') }}" class="btn primary">Reported</a>
+        <a href="{{ url_for('staff_hidden_reviews') }}" class="btn outline">Hidden</a>
+    </div>
+
+    <!-- Reviews Table -->
+    <div class="panel-body">
+        <div class="table-wrap">
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hotel</th>
+                        <th>User</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th colspan="3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if reviews %}
+                        {% for review in reviews %}
+                        <tr>
+                            <td>{{ review.id }}</td>
+                            <td>{{ review.hotel.name }}</td>
+                            <td>{{ review.user.name }}</td>
+                            <td>{{ review.rating }}/5</td>
+                            <td>{{ review.comment[:60] }}{% if review.comment|length > 60 %}...{% endif %}</td>
+                            <td>
+                                {% if review.is_hidden %}
+                                    <span class="badge cancelled">Hidden</span>
+                                {% elif review.is_reported %}
+                                    <span class="badge pending">Reported</span>
+                                {% elif review.is_approved %}
+                                    <span class="badge confirmed">Approved</span>
+                                {% else %}
+                                    <span class="badge pending">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ review.created_at.strftime('%b %d, %Y') }}</td>
+                            <td>
+                                {% if not review.is_approved and not review.is_hidden %}
+                                    <form action="{{ url_for('staff_approve_review', review_id=review.id) }}" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-success btn-sm mb-1">Approve</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if not review.is_hidden %}
+                                    <form action="{{ url_for('staff_hide_review', review_id=review.id) }}" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-warning btn-sm mb-1">Hide</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('staff_view_review', review_id=review.id) }}" class="btn btn-primary btn-sm mb-1">View</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="11" style="text-align:center;padding:20px;">
+                                No reviews found.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

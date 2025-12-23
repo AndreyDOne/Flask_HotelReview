@@ -1,0 +1,176 @@
+{% extends 'customer/customer_index.html' %}
+{% block customer_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+{% endblock %}
+
+{% block customer_content %}
+<div class="hero-content">
+    <h1>Find Your Perfect Hotel</h1>
+    <p>Discover amazing hotels and read authentic reviews from real travelers</p>
+    
+    <!-- Search Bar -->
+    <!--
+    <div class="search-container">
+        <div class="search-box">
+            <div class="search-field">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" placeholder="Where are you going?" id="locationInput">
+            </div>
+            <div class="search-field">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="date" id="checkInDate">
+            </div>
+            <div class="search-field">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="date" id="checkOutDate">
+            </div>
+            <div class="search-field">
+                <i class="fas fa-users"></i>
+                <select id="guests">
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4+ Guests</option>
+                </select>
+            </div>
+            <button class="btn btn-primary search-btn">
+                <i class="fas fa-search"></i>
+                Search
+            </button>
+        </div>
+    </div>
+    -->
+</div>
+</section>
+
+<!-- Filter Section -->
+<section class="filters">
+    <div class="container">
+        <form method="GET" action="{{ url_for('customer_home') }}">
+            <div class="filter-options">
+
+                <!-- Price Range -->
+                <div class="filter-group">
+                    <label for="maxPrice">Max Price</label>
+                    <input type="range" id="maxPrice" name="max_price" min="0" max="1000" value="{{ max_price or 1000 }}" class="price-slider" oninput="this.nextElementSibling.textContent = '₱0 - ₱' + this.value;">
+                    <span class="price-value">₱0 - ₱{{ max_price or 1000 }}</span>
+                </div>
+
+                <!-- Rating -->
+                <div class="filter-group">
+                    <label>Minimum Rating</label>
+                    <div class="rating-filter">
+                        <input type="checkbox" id="rating5" name="min_rating" value="5" {% if min_rating == 5 %}checked{% endif %}>
+                        <label for="rating5">★★★★★ 5+ stars</label>
+                    </div>
+                    <div class="rating-filter">
+                        <input type="checkbox" id="rating4" name="min_rating" value="4" {% if min_rating == 4 %}checked{% endif %}>
+                        <label for="rating4">★★★★☆ 4+ stars</label>
+                    </div>
+                    <div class="rating-filter">
+                        <input type="checkbox" id="rating3" name="min_rating" value="3" {% if min_rating == 3 %}checked{% endif %}>
+                        <label for="rating3">★★★☆☆ 3+ stars</label>
+                    </div>
+                </div>
+
+                <!-- Amenities -->
+                <div class="filter-group">
+                    <label>Amenities</label>
+                    <div class="amenities-filter">
+                        <input type="checkbox" id="wifi" name="amenities" value="wifi" {% if 'wifi' in amenities %}checked{% endif %}>
+                        <label for="wifi">Free WiFi</label>
+                    </div>
+                    <div class="amenities-filter">
+                        <input type="checkbox" id="aircon" name="amenities" value="aircon" {% if 'aircon' in amenities %}checked{% endif %}>
+                        <label for="aircon">Aircon</label>
+                    </div>
+                    <div class="amenities-filter">
+                        <input type="checkbox" id="parking" name="amenities" value="parking" {% if 'parking' in amenities %}checked{% endif %}>
+                        <label for="parking">Parking</label>
+                    </div>
+                    <div class="amenities-filter">
+                        <input type="checkbox" id="tv" name="amenities" value="tv" {% if 'tv' in amenities %}checked{% endif %}>
+                        <label for="tv">TV</label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="filter-group">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Hotels Grid -->
+<section class="hotels-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Hotels</h2>
+            <div class="sort-options">
+                <select id="sortBy" onchange="location.href=this.value;">
+                    <option value="{{ url_for('customer_home', sort='rating') }}" {% if sort_by == 'rating' %}selected{% endif %}>
+                        Sort by Rating
+                    </option>
+                    <option value="{{ url_for('customer_home', sort='price') }}" {% if sort_by == 'price' %}selected{% endif %}>
+                        Sort by Price
+                    </option>
+                    <option value="{{ url_for('customer_home', sort='reviews') }}" {% if sort_by == 'reviews' %}selected{% endif %}>
+                        Sort by Reviews
+                    </option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="hotels-grid" id="hotelsGrid">
+            {% for hotel in hotels %}
+            <div class="hotel-card">
+                <div class="hotel-image">
+                    {% if hotel.image %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ hotel.image) }}" alt="{{ hotel.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/400x250?text=No+Image" alt="No Image">
+                    {% endif %}
+                </div>
+
+                <div class="hotel-content">
+                    <h3>{{ hotel.name }}</h3>
+                    <p class="hotel-address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ hotel.address or 'Address not available' }}
+                    </p>
+
+                    <div class="hotel-rating">
+                        ⭐ {{ "%.1f"|format(hotel.rating_avg) }} / 5
+                    </div>
+
+                    <div class="hotel-amenities">
+                        {% if hotel.has_wifi %}<span><i class="fas fa-wifi"></i></span>{% endif %}
+                        {% if hotel.has_aircon %}<span><i class="fas fa-snowflake"></i></span>{% endif %}
+                        {% if hotel.has_tv %}<span><i class="fas fa-tv"></i></span>{% endif %}
+                        {% if hotel.has_parking %}<span><i class="fas fa-car"></i></span>{% endif %}
+                    </div>
+
+                    <div class="hotel-footer">
+                        <span class="price">₱{{ "%.2f"|format(hotel.price_per_night) }}/night</span>
+                        <a href="{{ url_for('hotel_details', hotel_id=hotel.id) }}" class="btn btn-primary">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            {% if hotels|length == 0 %}
+            <p style="text-align:center; opacity:0.6;">
+                No hotels available at the moment.
+            </p>
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends 'customer/customer_index.html' %}
+
+{% block customer_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+<style>
+/* Container */
+.container {
+    max-width: 600px;
+    margin: 60px auto;
+    background: #1e1e2f;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* Title */
+.container h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* Labels */
+.container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #ddd;
+}
+
+/* Star Rating */
+.star-rating {
+    direction: rtl;
+    display: flex;
+    font-size: 2rem;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    cursor: pointer;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #FFD700; /* gold */
+}
+
+/* Textarea */
+.container textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #2b2b3d;
+    color: #fff;
+    font-size: 15px;
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Submit Button */
+.container button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #4f7cff, #6a8bff);
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79, 124, 255, 0.5);
+}
+
+.container button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .container {
+        margin: 30px 15px;
+        padding: 20px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block customer_content %}
+<div class="container">
+    <h2>Write a Review for {{ hotel.name }}</h2>
+
+    <form method="POST">
+        <input type="hidden" name="hotel_id" value="{{ hotel.id }}">
+
+        <!-- Star Rating -->
+        <label>Rating</label>
+        <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5" required>
+            <label for="star5">★</label>
+
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4">★</label>
+
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3">★</label>
+
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2">★</label>
+
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1">★</label>
+        </div>
+
+        <!-- Review Comment -->
+        <label>Your Review</label>
+        <textarea name="comment" placeholder="Tell others about your experience..." required></textarea>
+
+        <!-- Submit -->
+        <button type="submit">Submit Review</button>
+    </form>
+</div>
+{% endblock %}

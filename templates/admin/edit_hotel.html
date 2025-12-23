@@ -1,0 +1,79 @@
+{% extends "admin/admin_index.html" %}
+
+{% block admin_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+<section class="panel view-panel">
+        <h3>Edit Hotel</h3>
+
+    <div class="panel-body">
+        <form method="POST" enctype="multipart/form-data" class="form-vertical">
+
+            <label>
+                Hotel Name
+                <input type="text" name="name" value="{{ hotel.name }}" required>
+            </label>
+
+            <label>
+                Address
+                <input type="text" name="address" value="{{ hotel.address }}">
+            </label>
+
+            <label>
+                Price per Night
+                <input type="number" name="price_per_night" step="0.01" value="{{ hotel.price_per_night }}" required>
+            </label>
+
+            <label>
+                Max Guests
+                <input type="number" name="max_guests" min="1" value="{{ hotel.max_guests }}">
+            </label>
+
+            <label>
+                Number of Beds
+                <input type="number" name="beds" min="1" value="{{ hotel.beds }}">
+            </label>
+
+            <label>
+                Description
+                <textarea name="description" rows="4"
+                    placeholder="WiFi available, 2 beds, air-conditioned, near mall...">{{ hotel.description }}</textarea>
+            </label>
+
+            <label>
+                Hotel Image (Client View Only)
+                <input type="file" name="image" accept="image/*">
+                {% if hotel.image_filename %}
+                <p>Current Image: {{ hotel.image_filename }}</p>
+                {% endif %}
+            </label>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="has_wifi" {% if hotel.has_wifi %}checked{% endif %}> WiFi Available
+                </label>
+
+                <label>
+                    <input type="checkbox" name="has_aircon" {% if hotel.has_aircon %}checked{% endif %}> Air Conditioning
+                </label>
+
+                <label>
+                    <input type="checkbox" name="has_tv" {% if hotel.has_tv %}checked{% endif %}> TV
+                </label>
+
+                <label>
+                    <input type="checkbox" name="has_parking" {% if hotel.has_parking %}checked{% endif %}> Parking
+                </label>
+            </div>
+
+            <div class="modal-actions" style="margin-top:12px;">
+                <a href="{{ url_for('manage_hotels') }}" class="btn outline">Cancel</a>
+                <button type="submit" class="btn primary">Update Hotel</button>
+            </div>
+
+        </form>
+    </div>
+</section>
+{% endblock %}

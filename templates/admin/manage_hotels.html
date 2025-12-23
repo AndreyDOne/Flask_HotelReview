@@ -1,0 +1,94 @@
+{% extends "admin/admin_index.html" %}
+
+{% block admin_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<style>
+/* Badge styles for amenities and image indicator */
+.badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #1e293b;
+    margin-right: 4px;
+}
+.badge-yes { background:#34d399; color:white; }
+.badge-no { background:#f87171; color:white; }
+</style>
+{% endblock %}
+
+{% block admin_content %}
+<section class="panel view-panel">
+    <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Manage Hotels</h3>
+        <div>
+            <a href="{{ url_for('add_hotel') }}" class="btn primary">
+                <i class="fas fa-plus"></i> Add Hotel
+            </a>
+            <a href="{{ url_for('manage_hotels', show_inactive=1 if not show_inactive else 0) }}" class="btn outline">
+                {{ 'Show Active' if show_inactive else 'Show Inactive' }}
+            </a>
+        </div>
+    </div>
+
+    <div class="panel-body">
+        <div class="table-wrap">
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Hotel Name</th>
+                        <th>Address</th>
+                        <th>Price / Night</th>
+                        <th>Beds</th>
+                        <th>Features</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hotel in hotels %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ hotel.name }}</td>
+                        <td>{{ hotel.address or 'N/A' }}</td>
+                        <td>₱{{ "%.2f"|format(hotel.price_per_night) }}</td>
+                        <td>{{ hotel.beds }}</td>
+                        <td>
+                            {% if hotel.has_wifi %}<span class="badge">WiFi</span>{% endif %}
+                            {% if hotel.has_aircon %}<span class="badge">Aircon</span>{% endif %}
+                            {% if hotel.has_tv %}<span class="badge">TV</span>{% endif %}
+                            {% if hotel.has_parking %}<span class="badge">Parking</span>{% endif %}
+                        </td>
+                        <td>{{ 'Active' if hotel.is_active else 'Inactive' }}</td>
+                        <td>
+                            <a href="{{ url_for('edit_hotel', hotel_id=hotel.id) }}" class="btn outline small">Edit</a>
+
+                            {% if hotel.is_active %}
+                            <form action="{{ url_for('delete_hotel', hotel_id=hotel.id) }}" method="POST" style="display:inline;"
+                                  onsubmit="return confirm('Mark this hotel as inactive?');">
+                                <button class="btn danger small">Delete</button>
+                            </form>
+                            {% else %}
+                            <form action="{{ url_for('permanent_delete_hotel', hotel_id=hotel.id) }}" method="POST" style="display:inline;"
+                                  onsubmit="return confirm('Permanently delete this hotel and all its reviews?');">
+                                <button class="btn danger small">Delete Permanently</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if hotels|length == 0 %}
+        <p class="muted" style="text-align:center;margin-top:10px;">
+            No hotels found.
+        </p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

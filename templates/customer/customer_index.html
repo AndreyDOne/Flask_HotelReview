@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelReview - Find & Review Hotels</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='../static/css/booking.css') }}">
+    {% block customer_css %}{% endblock %}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="toast toast-{{ category }}">
+                <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-hotel"></i>
+                    <span>HotelReview</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="{{url_for('customer_home')}}" class="nav-link active">Home</a>
+                    <!-- <a href="#hotels" class="nav-link">Hotels</a> -->
+                    <a href="#reviews" class="nav-link">Reviews</a>
+                    <a href="#about" class="nav-link">About</a>
+                </div>
+                <div class="nav-auth">
+                    <a href="{{url_for('logout')}}"> <button class="btn btn-outline" >Logout</button></a>
+                </div>
+                
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        {%block customer_content%}
+        {%endblock%}
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 HotelReview. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src=""></script>
+</body>
+</html>

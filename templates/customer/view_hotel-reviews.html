@@ -1,0 +1,59 @@
+{% extends 'customer/customer_index.html' %}
+
+{% block customer_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+{% endblock %}
+
+{% block customer_content %}
+
+<!-- Reviews Section -->
+                <div class="reviews-section">
+                    <div class="reviews-header">
+                        <h3>Guest Reviews</h3>
+                        <button class="btn btn-primary" onclick="openReviewModal()">Write a Review</button>
+                    </div>
+                    
+                    <div class="reviews-summary">
+                        <div class="rating-breakdown">
+                            <div class="rating-item">
+                                <span>5★</span>
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 60%"></div>
+                                </div>
+                                <span>76</span>
+                            </div>
+                            <div class="rating-item">
+                                <span>4★</span>
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 25%"></div>
+                                </div>
+                                <span>32</span>
+                            </div>
+                            <div class="rating-item">
+                                <span>3★</span>
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 10%"></div>
+                                </div>
+                                <span>13</span>
+                            </div>
+                            <div class="rating-item">
+                                <span>2★</span>
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 3%"></div>
+                                </div>
+                                <span>4</span>
+                            </div>
+                            <div class="rating-item">
+                                <span>1★</span>
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 2%"></div>
+                                </div>
+                                <span>2</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reviews-list" id="reviewsList">
+                        <!-- Reviews will be dynamically generated -->
+                    </div>
+                </div>

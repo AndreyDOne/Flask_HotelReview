@@ -1,0 +1,41 @@
+{% extends "admin/admin_index.html" %}
+
+{% block admin_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+
+<section id="overview" class="panel view-panel">
+<h2>Dashboards</h2>
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-title">Average Rating</div>
+            <div class="stat-value">{{ avg_rating }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">Total Reviews</div>
+            <div class="stat-value">{{ total_reviews }}</div>
+        </div>
+
+        <div class="stat-card danger">
+            <div class="stat-title">Reported Reviews</div>
+            <div class="stat-value">{{ reported_reviews }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">Active Hotels</div>
+            <div class="stat-value">{{ total_hotels }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">Active Staff</div>
+            <div class="stat-value">{{ staff_count }}</div>
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

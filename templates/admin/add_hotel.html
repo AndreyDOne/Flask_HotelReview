@@ -1,0 +1,78 @@
+{% extends "admin/admin_index.html" %}
+
+{% block admin_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+<section class="panel view-panel">
+    <div class="panel-header">
+        <h3>Add Hotel</h3>
+    </div>
+
+    <div class="panel-body">
+        <form method="POST" enctype="multipart/form-data" class="form-vertical">
+
+            <label>
+                Hotel Name
+                <input type="text" name="name" required>
+            </label>
+
+            <label>
+                Address
+                <input type="text" name="address">
+            </label>
+
+            <label>
+                Price per Night
+                <input type="number" name="price_per_night" step="0.01" required>
+            </label>
+
+            <label>
+                Max Guests
+                <input type="number" name="max_guests" min="1" value="2">
+            </label>
+
+            <label>
+                Number of Beds
+                <input type="number" name="beds" min="1" value="1">
+            </label>
+
+            <label>
+                Description
+                <textarea name="description" rows="4"
+                    placeholder="WiFi available, 2 beds, air-conditioned, near mall..."></textarea>
+            </label>
+
+            <label>
+                Hotel Image (Client View Only)
+                <input type="file" name="image" accept="image/*">
+            </label>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="has_wifi"> WiFi Available
+                </label>
+
+                <label>
+                    <input type="checkbox" name="has_aircon"> Air Conditioning
+                </label>
+
+                <label>
+                    <input type="checkbox" name="has_tv"> TV
+                </label>
+
+                <label>
+                    <input type="checkbox" name="has_parking"> Parking
+                </label>
+            </div>
+
+            <div class="modal-actions" style="margin-top:12px;">
+                <a href="{{ url_for('manage_hotels') }}" class="btn outline">Cancel</a>
+                <button type="submit" class="btn primary">Save Hotel</button>
+            </div>
+
+        </form>
+    </div>
+</section>
+{% endblock %}

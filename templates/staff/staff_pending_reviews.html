@@ -1,0 +1,64 @@
+{% extends 'staff/staff_index.html' %}
+
+{% block staff_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/staff.css') }}">
+{% endblock %}
+
+{% block staff_content %}
+<section class="panel">
+    <div class="panel-header">
+        <h3>Pending Reviews</h3>
+        <p>All reviews waiting for moderation.</p>
+    </div>
+
+    <div class="panel-body">
+        {% if pending_reviews %}
+        <div class="table-wrap">
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Hotel</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for review in pending_reviews %}
+                    <tr>
+                        <td>{{ review.user.name }}</td>
+                        <td>{{ review.hotel.name }}</td>
+                        <td>{{ review.rating }}/5</td>
+                        <td>{{ review.comment[:50] }}{% if review.comment|length > 50 %}...{% endif %}</td>
+                        <td>{{ review.created_at.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            {% if review.is_approved %}
+                                <span class="badge confirmed">Approved</span>
+                            {% elif review.is_hidden %}
+                                <span class="badge cancelled">Hidden</span>
+                            {% else %}
+                                <span class="badge pending">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td class="table-actions">
+                            <form action="{{ url_for('staff_approve_review', review_id=review.id) }}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-primary btn-small">Approve</button>
+                            </form>
+                            <form action="{{ url_for('staff_hide_review', review_id=review.id) }}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-small">Hide</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-text">No pending reviews.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

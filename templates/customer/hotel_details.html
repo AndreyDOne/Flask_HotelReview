@@ -1,0 +1,116 @@
+{% extends 'customer/customer_index.html' %}
+
+{% block customer_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+{% endblock %}
+
+{% block customer_content %}
+<section class="hotels-section">
+    <div class="container">
+        <!-- Hotel Title -->
+        <h1>{{ hotel.name }}</h1>
+        <p><i class="fas fa-map-marker-alt"></i> {{ hotel.address or 'Address not available' }}</p>
+
+        <!-- Hotel Gallery -->
+        <div class="hotel-gallery">
+            <div class="main-image">
+                {% if hotel.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ hotel.image) }}" alt="{{ hotel.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/400x250?text=No+Image" alt="No Image">
+                {% endif %}
+            </div>
+            <div class="thumbnail-gallery">
+                {% if hotel.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ hotel.image) }}" alt="{{ hotel.name }}">
+                {% endif %}
+                <!-- Add more images if your model supports multiple images -->
+            </div>
+        </div>
+
+        <!-- Hotel Info -->
+        <div class="hotel-info">
+            <div class="hotel-rating">
+                ⭐ {{ "%.1f"|format(hotel.rating_avg) }} / 5
+            </div>
+
+            <div class="hotel-amenities">
+                <h3>Amenities</h3>
+                {% if hotel.has_wifi %}<span><i class="fas fa-wifi"></i> WiFi</span>{% endif %}
+                {% if hotel.has_aircon %}<span><i class="fas fa-snowflake"></i> Aircon</span>{% endif %}
+                {% if hotel.has_tv %}<span><i class="fas fa-tv"></i> TV</span>{% endif %}
+                {% if hotel.has_parking %}<span><i class="fas fa-car"></i> Parking</span>{% endif %}
+            </div>
+
+            <div class="hotel-description">
+                <h3 style="color:white;">About This Hotel</h3>
+                <p style="color:white;">{{ hotel.description or 'No description available.' }}</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('write_review', hotel_id=hotel.id) }}" class="btn btn-primary">Write Review</a>
+
+        <!-- Reviews -->
+<div class="reviews-section">
+    <h3>Reviews</h3>
+    {% if reviews %}
+        {% for review in reviews %}
+        <div class="review-card">
+            <div class="review-header">
+                <strong>
+                    {% if review.user_id == current_user_id %}
+                        Me
+                    {% else %}
+                        {{ review.user.name }}
+                    {% endif %}
+                </strong>
+                <small>{{ review.created_at.strftime('%b %d, %Y') }}</small>
+            </div>
+            <div class="review-rating">
+                {% for i in range(1,6) %}
+                    {% if i <= review.rating %}
+                        <span style="color:#f5b50a;">★</span>
+                    {% else %}
+                        <span style="color:#ccc;">★</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <p>{{ review.comment }}</p>
+
+            <!-- Report Button (only if not current user) -->
+            {% if review.user_id != current_user_id %}
+            <form action="{{ url_for('report_review', review_id=review.id) }}" method="post" style="margin-top:0.5rem;">
+                <input type="text" name="report_reason" placeholder="Reason for reporting" required style="padding:0.3rem; width:60%;">
+                <button type="submit" class="btn btn-warning btn-sm">Report</button>
+            </form>
+            {% endif %}
+
+            <!-- Replies -->
+            {% for reply in review.replies %}
+            <div class="review-reply" style="margin-left:2rem; padding:0.5rem; border-left:3px solid #ccc; color:white;">
+                <strong>
+                    {% if reply.is_auto %}
+                        System
+                    {% else %}
+                        {{ reply.staff.name }}
+                    {% endif %}
+                </strong>:
+                {{ reply.reply_text }}
+                <small style="display:block; font-size:0.8rem; color:#F0129;">
+                    {{ reply.created_at.strftime('%b %d, %Y') }}
+                </small>
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No reviews yet.</p>
+    {% endif %}
+</div>
+
+    </div>
+</section>
+
+
+{% endblock %}

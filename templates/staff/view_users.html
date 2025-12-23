@@ -1,0 +1,67 @@
+{% extends 'staff/staff_index.html' %}
+
+{% block staff_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/staff.css') }}">
+{% endblock %}
+
+{% block staff_content %}
+<section id="clients" class="panel view-panel">
+        <h3>Clients</h3>
+
+    <div class="panel-body">
+        <div class="table-wrap">
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for client in client_list %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ client.name }}</td>
+                        <td>{{ client.email or 'N/A' }}</td>
+                        <td>{{ client.username }}</td>
+                        <td>
+                            {% if client.is_banned %}
+                                <span class="text-danger">Banned</span>
+                            {% else %}
+                                <span class="text-success">Active</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if client.is_banned %}
+                                <small>{{ client.ban_reason or 'No reason provided' }}</small>
+                            {% else %}
+                                <small>N/A</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not client.is_banned %}
+                            <form method="POST" action="{{ url_for('ban_user', user_id=client.id) }}">
+                                <input type="text" name="ban_reason" placeholder="Reason">
+                                <button type="submit" class="btn btn-danger btn-sm">Ban</button>
+                            </form>
+                            {% else %}
+                                <span>No actions available</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if client_list|length == 0 %}
+        <p style="text-align:center; margin-top:10px;">No clients found.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

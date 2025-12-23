@@ -1,0 +1,56 @@
+{% extends 'staff/staff_index.html' %}
+
+{% block staff_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/staff.css') }}">
+{% endblock %}
+
+{% block staff_content %}
+<section class="panel review-panel">
+        <!-- Header -->
+        <div class="panel-header">
+            <h2>Reply to Review</h2>
+            <p>Provide a response to the review for hotel: <strong>{{ review.hotel.name }}</strong></p>
+        </div>
+
+        <div class="panel-body">
+
+            <!-- Review Info -->
+            <div class="review-info" style="margin-bottom:20px;">
+                <p><strong>Reviewer:</strong> {{ review.user.name }} ({{ review.user.email }})</p>
+                <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+                <p><strong>Comment:</strong></p>
+                <p>{{ review.comment }}</p>
+            </div>
+
+            <!-- Reply Form -->
+            <form action="{{ url_for('staff_reply_review', review_id=review.id) }}" method="POST" class="form-vertical">
+                <label for="reply_text">Your Reply:</label>
+                <textarea id="reply_text" name="reply_text" rows="5" placeholder="Write your reply here..." required></textarea>
+                
+                <div class="modal-actions" style="margin-top:16px;">
+                    <button type="submit" class="btn btn-primary">Submit Reply</button>
+                    <a href="{{ url_for('staff_view_review', review_id=review.id) }}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+
+            <!-- Existing Replies -->
+            <div class="recent-activity" style="margin-top:30px;">
+                <h3>Existing Replies</h3>
+                {% if review.replies %}
+                    <ul class="activity-list">
+                        {% for reply in review.replies %}
+                        <li>
+                            <strong>{{ reply.staff.name }}:</strong> {{ reply.reply_text }}
+                            <span class="activity-time">{{ reply.created_at.strftime('%b %d, %Y %I:%M %p') }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="empty-text">No replies yet.</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </section>
+{% endblock %}

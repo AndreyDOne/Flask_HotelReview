@@ -1,0 +1,74 @@
+{% extends "admin/admin_index.html" %}
+
+{% block admin_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block admin_content %}
+<section id="clients" class="panel view-panel">
+        <h3>Clients</h3>
+
+    <div class="panel-body">
+        <div class="table-wrap">
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Joined</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Ban Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in client_list %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email or 'N/A' }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            {% if user.is_banned %}
+                                <span class="text-danger">Banned</span>
+                            {% else %}
+                                <span class="text-success">Active</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not user.is_banned %}
+                            <form method="POST" action="{{ url_for('admin_ban_client', user_id=user.id) }}">
+                                <input type="text" name="ban_reason" placeholder="Reason (optional)">
+                                <button type="submit" class="btn btn-danger btn-sm">Ban</button>
+                            </form>
+                            {% else %}
+                            <form method="POST">
+                                <span>
+                                    No actions available.
+                                </span>
+                            </form>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if user.is_banned %}
+                                    <small>{{ user.ban_reason}}</small>
+                            {% else %}
+                                <small>N/A</small>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if client_list|length == 0 %}
+        <p style="text-align:center; margin-top:10px;">No clients found.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

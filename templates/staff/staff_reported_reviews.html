@@ -1,0 +1,73 @@
+{% extends "staff/staff_index.html" %}
+
+{% block staff_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/staff.css') }}">
+{% endblock %}
+
+{% block staff_content %}
+<section class="panel view-panel">
+
+    <h3>Reported Reviews</h3>
+
+    <div class="panel-body">
+        <div class="table-wrap">
+            <!-- IMPORTANT: use the SAME table class -->
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hotel</th>
+                        <th>User</th>
+                        <th>Comment</th>
+                        <th>Report Reason</th>
+                        <th>Reported At</th>
+                        <th colspan="2">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% if reported_reviews %}
+                        {% for review in reported_reviews %}
+                        <tr>
+                            <td>{{ review.id }}</td>
+                            <td>{{ review.hotel.name }}</td>
+                            <td>{{ review.user.name }}</td>
+                            <td>{{ review.comment }}</td>
+                            <td>{{ review.report_reason }}</td>
+                            <td>{{ review.created_at.strftime('%b %d, %Y') }}</td>
+
+                            <td>
+                                <form action="{{ url_for('staff_reported_reviews_action', review_id=review.id) }}"
+                                      method="post">
+                                    <button type="submit"
+                                            name="action"
+                                            value="approve"
+                                            class="btn btn-success btn-sm mb-1">
+                                        Approve
+                                    </button>
+
+                                    <button type="submit"
+                                            name="action"
+                                            value="hide"
+                                            class="btn btn-warning btn-sm mb-1">
+                                        Hide
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <!-- EMPTY STATE STILL SHOWS TABLE -->
+                        <tr>
+                            <td colspan="8" style="text-align:center; padding:20px;">
+                                No reported reviews yet.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

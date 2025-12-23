@@ -1,0 +1,247 @@
+/* Root theme — same palette as admin dashboard */
+:root {
+    --primary: #2563eb;
+    --primary-600: #1d4ed8;
+    --primary-light: #3b82f6;
+    --secondary: #8b5cf6;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --muted: #64748b;
+    --surface: #ffffff;
+
+    /* Background gradient from your admin CSS */
+    --bg: linear-gradient(180deg,#f8fafc 0%, #e0e7ff 100%);
+}
+
+/* Global */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Center the layout */
+.auth-container {
+    width: auto;
+    height: 95.7%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:var(--bg);
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* Form Section */
+.auth-form-section {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(20px);
+    border-radius: 14px;
+    padding: 28px;
+    border: 1px solid rgba(15,23,42,0.06);
+    box-shadow: 0 20px 40px rgba(15,23,42,0.12);
+}
+
+/* Wrapper for spacing */
+.auth-form-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Back button */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.92rem;
+    transition: color .12s ease;
+}
+.back-button:hover { color: var(--primary); }
+
+/* Logo */
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Header */
+.auth-header h2 {
+    margin: 0 0 4px;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+/* Form */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.form-group input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(15,23,42,0.06);
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+    transition: border-color .12s ease, box-shadow .12s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 6px 18px rgba(37,99,235,0.10);
+}
+
+/* Password Toggle */
+.password-input {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.password-input input {
+    width: 100%;
+}
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+/* Form options */
+/* .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -6px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+} */
+
+/* .forgot-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+.forgot-link:hover {
+    text-decoration: underline;
+} */
+
+/* Buttons */
+.btn {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .12s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+.btn-primary:hover {
+    background: var(--primary-600);
+    box-shadow: 0 10px 30px rgba(37,99,235,0.25);
+    transform: translateY(-1px);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--muted);
+    margin: 10px 0;
+    font-size: 0.9rem;
+}
+.divider:before, .divider:after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(15,23,42,0.08);
+}
+
+/* Footer */
+.auth-footer {
+    text-align: center;
+    font-size: 0.92rem;
+    margin-top: 6px;
+}
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+}
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .auth-form-section {
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+
+/* Flash messages */
+.flash-messages {
+    margin-bottom: 14px;
+}
+
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    color: #7f1d1d;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #bbf7d0;
+}

@@ -1,0 +1,77 @@
+{% extends 'staff/staff_index.html' %}
+
+{% block staff_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/staff.css') }}">
+{% endblock %}
+
+{% block staff_content %}
+<section class="panel review-panel">
+
+    <!-- Header -->
+    <div class="panel-header">
+        <h2>Review Details</h2>
+        <p>Manage and moderate this review</p>
+    </div>
+
+    <div class="panel-body">
+
+        <!-- Review Info -->
+        <div class="review-info" style="margin-bottom:20px;">
+            <p><strong>Hotel:</strong> {{ review.hotel.name }}</p>
+            <p><strong>Reviewer:</strong> {{ review.user.name }} ({{ review.user.email }})</p>
+            <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+            <p><strong>Comment:</strong></p>
+            <p>{{ review.comment }}</p>
+            <p><strong>Reported:</strong> {{ 'Yes' if review.is_reported else 'No' }}</p>
+            {% if review.is_reported %}
+                <p><strong>Reason:</strong> {{ review.report_reason }}</p>
+            {% endif %}
+            <p><strong>Hidden:</strong> {{ 'Yes' if review.is_hidden else 'No' }}</p>
+            <p><strong>Created at:</strong> {{ review.created_at.strftime('%b %d, %Y %I:%M %p') }}</p>
+        </div>
+
+        <!-- Staff Actions -->
+        <div class="quick-actions">
+            <h3>Actions</h3>
+            <div class="action-buttons">
+                {% if not review.is_hidden %}
+                    <form action="{{ url_for('staff_hide_review', review_id=review.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-danger">
+                            Hide Review
+                        </button>
+                    </form>
+                {% else %}
+                    <span class="badge pending">Hidden</span>
+                {% endif %}
+
+                <a href="{{ url_for('staff_reply_review', review_id=review.id) }}" class="btn btn-primary">
+                    Reply
+                </a>
+
+                <a href="{{ request.referrer or url_for('staff_manage_reviews') }}" class="btn btn-outline">
+                    Back
+                </a>
+            </div>
+        </div>
+
+        <!-- Replies -->
+        <div class="recent-activity" style="margin-top:30px;">
+            <h3>Replies</h3>
+            {% if review.replies %}
+                <ul class="activity-list">
+                    {% for reply in review.replies %}
+                    <li>
+                        <strong>{{ reply.staff.name }}:</strong> {{ reply.reply_text }}
+                        <span class="activity-time">{{ reply.created_at.strftime('%b %d, %Y %I:%M %p') }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-text">No replies yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

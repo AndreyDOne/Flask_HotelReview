@@ -1,0 +1,23 @@
+<!-- Booking Modal -->
+    <div id="modalOverlay" class="modal-overlay" style="display:none;">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <h3 id="modalTitle">Booking</h3>
+            <form id="bookingForm">
+                <input type="hidden" id="bookingId" />
+                <label>Guest: <input id="guestName" required /></label>
+                <label>Room: <input id="roomType" required /></label>
+                <label>Date: <input type="date" id="bookingDate" required /></label>
+                <label>Status:
+                    <select id="bookingStatus">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </label>
+                <div class="modal-actions">
+                    <button class="btn outline" id="cancelModal">Cancel</button>
+                    <button class="btn primary" id="saveBooking">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
